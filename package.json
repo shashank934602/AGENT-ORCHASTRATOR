@@ -1,0 +1,36 @@
+{
+  "name": "claude-session-orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first command center for existing Claude Code sessions",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "scan": "node packages/collector/src/cli/scan.ts",
+    "start": "node packages/collector/src/main.ts",
+    "dev:dashboard": "npm run dev -w apps/dashboard",
+    "build": "npm run build -w apps/dashboard",
+    "hooks:install": "node scripts/install-hooks.ts",
+    "hooks:uninstall": "node scripts/uninstall-hooks.ts",
+    "setup:macos": "node scripts/setup-macos.ts",
+    "test": "node --test --test-reporter=spec tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.7",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
+  }
+}

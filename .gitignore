@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+*.db
+*.db-*
+.DS_Store
+tests/.tmp
+
+# local tooling output
+.archify/
+docs/*.json
+*.tsbuildinfo
+next-env.d.ts
