@@ -4,6 +4,13 @@ A local command center for every Claude Code session on this Mac. It covers sess
 
 It is not another coding agent. It watches the sessions you already run, shows which ones need you, and fully controls only the sessions it launches itself.
 
+## Requirements
+
+- **macOS** (tested on macOS with Apple silicon). Windows and Linux are not supported yet: process detection, Finder/Terminal actions, the folder picker and start-at-login use macOS tools.
+- **Node.js 24 or newer** (uses the built-in `node:sqlite` and runs TypeScript directly)
+- **Claude Code** installed and signed in (`claude` on your PATH, or set its path in Settings)
+- Internet access for the first `npm run build` (fonts are downloaded once)
+
 ## Quick start
 
 ```bash
@@ -88,3 +95,7 @@ Diagrams: [docs/architecture.html](docs/architecture.html) (start here), [real-t
 - **Dashboard sessions stop with the collector.** They are tied to the collector process, and a restart marks them as orphaned.
 
 See [docs/TESTING.md](docs/TESTING.md) for what was verified and how, and [ATTRIBUTION.md](ATTRIBUTION.md) for reused ideas and licenses.
+
+## License
+
+[MIT](LICENSE)

@@ -48,9 +48,18 @@ A scenario is only marked as passing here if it was actually executed.
 - Installers would have written Homebrew's versioned Node path (`…/Cellar/node/26.7.0/…`), which breaks on upgrade. Now uses `/opt/homebrew/bin/node`.
 - Node 26's built-in `fetch` stalled for up to ~27 s on reused connections, even against a plain Node server; Python's client against our server was always 1–4 ms. Our server is unaffected. The hook forwarder now uses `node:http`.
 
+## Installed and verified on this Mac (after approval)
+
+| Check | Result |
+|---|---|
+| `npm run hooks:install -- --yes` against the real `~/.claude/settings.json` | ✅ preview shown, backup written, 9 async hooks added, nothing else changed |
+| Hooks in an already-open Cursor session | ✅ events arrived without restarting it; status confidence rose from medium to high; nothing spooled |
+| `npm run setup:macos -- --yes` (launchd) | ✅ service running, survives closing the chat; log at `~/.claude-orchestrator/logs/collector.log` |
+| Fresh clone from GitHub on the same Mac (separate port and data folder) | ✅ `npm ci`, 17/17 tests, build, server started, all 67 sessions found, dashboard HTTP 200 |
+
 ## Not verified yet
 
-- The dashboard UI was checked with headless-Chrome screenshots; clicking through every control in a browser has not been done.
+- The dashboard UI was checked with headless-Chrome screenshots and through its API; clicking through every control in a browser has not been done.
 - The remote-approval toggle for **interactive** Cursor or VS Code sessions: what Claude Code does when the hook doesn't answer in an interactive session wasn't tested.
-- `npm run setup:macos -- --yes` (launchd) and the real `hooks:install -- --yes` against `~/.claude/settings.json` are waiting for your approval.
 - A Claude Desktop session while it is running (only historical Desktop sessions were seen).
+- Windows and Linux: not supported yet (see README → Requirements).
